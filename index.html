@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הובלת שינוי בעידן ה-AI | Blanchard Israel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #3a3a5c;
+    --slate: #6b7280;
+    --canvas: #f8f7f4;
+    --white: #ffffff;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --green: #059669;
+    --green-soft: #d1fae5;
+    --border: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 2rem;
+  }
+  .nav-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 1rem;
+  }
+  .nav-logo { font-weight: 800; font-size: 1rem; color: var(--ink); letter-spacing: -.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-tabs {
+    display: flex;
+    gap: .25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--slate);
+    padding: .4rem .75rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .tab-btn:hover { background: var(--canvas); color: var(--ink); }
+  .tab-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(37,99,235,.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(37,99,235,.15) 0%, transparent 50%);
+  }
+  .hero-inner { position: relative; max-width: 700px; margin: 0 auto; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(37,99,235,.3);
+    color: #93c5fd;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .35rem .9rem;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(37,99,235,.4);
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { color: #60a5fa; font-style: normal; }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,.65);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+  }
+  .hero-author {
+    font-size: .85rem;
+    color: rgba(255,255,255,.45);
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .hero-author strong { color: rgba(255,255,255,.7); }
+
+  /* ─── SECTIONS ─── */
+  .section { display: none; padding: 3rem 2rem; }
+  .section.active { display: block; }
+  .section-inner { max-width: 780px; margin: 0 auto; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px; height: 36px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: .85rem;
+    font-weight: 800;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+  }
+  .card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: .75rem;
+    color: var(--ink);
+  }
+  .card p { color: var(--ink-light); margin-bottom: .75rem; font-size: .95rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .insight-highlight {
+    background: var(--accent-soft);
+    border-right: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: .75rem 1rem;
+    margin: 1rem 0;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: .95rem;
+  }
+
+  .discussion-box {
+    background: var(--canvas);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .discussion-box h4 {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: .75rem;
+  }
+  .discussion-box ul { padding-right: 1.25rem; }
+  .discussion-box li { color: var(--ink-light); font-size: .9rem; margin-bottom: .4rem; }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header { text-align: center; margin-bottom: 2.5rem; }
+  .section-header .eyebrow {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .3rem .8rem;
+    border-radius: 20px;
+    margin-bottom: .9rem;
+  }
+  .section-header h2 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    margin-bottom: .6rem;
+  }
+  .section-header p { color: var(--slate); max-width: 520px; margin: 0 auto; }
+
+  /* ─── QUESTIONNAIRE ─── */
+  .quiz-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .quiz-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    line-height: 1.5;
+  }
+  .rating-row {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .rating-legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: .75rem;
+    color: var(--slate);
+    margin-bottom: .6rem;
+  }
+  .rating-btn {
+    width: 44px; height: 44px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--slate);
+    cursor: pointer;
+    transition: all .15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rating-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .rating-btn.selected { background: var(--accent); border-color: var(--accent); color: var(--white); }
+
+  .section-divider {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .5rem;
+    margin: 2rem 0 1.5rem;
+  }
+
+  /* ─── SCORE DISPLAY ─── */
+  .score-box {
+    background: var(--ink);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    margin: 2rem 0;
+  }
+  .score-number {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.05em;
+  }
+  .score-number span { font-size: 2rem; color: rgba(255,255,255,.4); font-weight: 400; }
+  .score-label { color: rgba(255,255,255,.6); margin-top: .5rem; font-size: .9rem; }
+  .score-bar-wrap { margin: 1.5rem 0; background: rgba(255,255,255,.1); border-radius: 99px; height: 8px; overflow: hidden; }
+  .score-bar { height: 100%; border-radius: 99px; background: #60a5fa; transition: width 1s ease; }
+  .score-message { font-size: 1.1rem; font-weight: 700; margin-top: 1rem; }
+  .score-sub { color: rgba(255,255,255,.6); font-size: .9rem; margin-top: .4rem; }
+
+  .result-card {
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .result-card.green { background: var(--green-soft); border: 1px solid #6ee7b7; }
+  .result-card.amber { background: var(--amber-soft); border: 1px solid #fcd34d; }
+  .result-card.red { background: var(--red-soft); border: 1px solid #fca5a5; }
+  .result-card h4 { font-weight: 800; margin-bottom: .4rem; font-size: 1rem; }
+  .result-card.green h4 { color: var(--green); }
+  .result-card.amber h4 { color: var(--amber); }
+  .result-card.red h4 { color: var(--red); }
+  .result-card p { font-size: .9rem; color: var(--ink-light); }
+
+  /* ─── RISK MAP ─── */
+  .risk-table { width: 100%; border-collapse: collapse; }
+  .risk-table th {
+    background: var(--ink);
+    color: var(--white);
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .75rem 1rem;
+    text-align: right;
+  }
+  .risk-table td {
+    border-bottom: 1px solid var(--border);
+    padding: .75rem 1rem;
+    font-size: .9rem;
+    vertical-align: top;
+  }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .risk-table tr:hover td { background: var(--canvas); }
+  .risk-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .5rem .75rem;
+    font-family: inherit;
+    font-size: .85rem;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .risk-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .risk-select {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .45rem .6rem;
+    font-family: inherit;
+    font-size: .85rem;
+    background: var(--white);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.5rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all .15s;
+  }
+  .btn-primary { background: var(--accent); color: var(--white); }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,.3); }
+  .btn-outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn-outline:hover { background: var(--accent-soft); }
+  .btn-group { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+
+  /* ─── PROGRESS ─── */
+  .progress-wrap { background: var(--border); border-radius: 99px; height: 6px; margin-bottom: 2rem; overflow: hidden; }
+  .progress-bar { height: 100%; border-radius: 99px; background: var(--accent); transition: width .4s ease; }
+
+  /* ─── SIGNS GRID ─── */
+  .signs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  @media (max-width: 600px) { .signs-grid { grid-template-columns: 1fr; } }
+
+  .sign-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .sign-card h4 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+  .sign-card p { font-size: .85rem; color: var(--slate); }
+
+  .warning-signs {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    margin: 1.25rem 0;
+  }
+  .warning-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: .9rem;
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all .15s;
+    text-align: right;
+  }
+  .warning-item:hover { border-color: var(--amber); background: var(--amber-soft); }
+  .warning-item.checked { border-color: var(--amber); background: var(--amber-soft); color: var(--ink); }
+  .warning-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+    font-size: .7rem;
+    color: transparent;
+    transition: all .15s;
+  }
+  .warning-item.checked .warning-dot { background: var(--amber); border-color: var(--amber); color: var(--white); }
+
+  /* ─── LEVERS ─── */
+  .levers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .levers-grid { grid-template-columns: 1fr; } }
+  .lever-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .lever-icon { font-size: 2rem; margin-bottom: .75rem; }
+  .lever-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: .5rem; }
+  .lever-card p { font-size: .85rem; color: var(--slate); line-height: 1.6; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+    font-size: .8rem;
+    color: var(--slate);
+    margin-top: 3rem;
+  }
+
+  /* ─── PRINT BUTTON ─── */
+  .print-note {
+    background: var(--amber-soft);
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: .85rem;
+    color: #92400e;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ─── COMPLETION CHECK ─── */
+  .completion-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .75rem;
+    font-weight: 700;
+    padding: .25rem .7rem;
+    border-radius: 99px;
+    margin-right: auto;
+  }
+  .completion-badge.done { background: var(--green-soft); color: var(--green); }
+  .completion-badge.pending { background: var(--amber-soft); color: var(--amber); }
+
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .category-score {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .85rem 1.1rem;
+    border-radius: 10px;
+    margin-bottom: .6rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+  }
+  .category-score .cat-name { font-weight: 600; font-size: .9rem; }
+  .category-score .cat-val { font-weight: 800; font-size: 1.1rem; color: var(--accent); }
+
+  /* Tooltip style info boxes */
+  .info-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: .85rem;
+    color: #1e40af;
+    margin: 1.25rem 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .hero { padding: 3.5rem 1.5rem 3rem; }
+    .section { padding: 2rem 1rem; }
+    .card, .quiz-card { padding: 1.25rem; }
+    .score-number { font-size: 3.5rem; }
+    .score-box { padding: 1.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Blanchard <span>Israel</span></div>
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" onclick="showSection('intro', this)">מבוא</button>
+      <button class="tab-btn" onclick="showSection('insights', this)">5 תובנות</button>
+      <button class="tab-btn" onclick="showSection('quiz-mgmt', this)">שאלון מנהלים</button>
+      <button class="tab-btn" onclick="showSection('warning', this)">סימני אזהרה</button>
+      <button class="tab-btn" onclick="showSection('risk-map', this)">מפת סיכונים</button>
+      <button class="tab-btn" onclick="showSection('quiz-org', this)">שאלון ארגוני</button>
+      <button class="tab-btn" onclick="showSection('scorecard', this)">Change Scorecard</button>
+      <button class="tab-btn" onclick="showSection('summary', this)">סיכום</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ INTRO ═══════════════════════════════ -->
+<section id="intro" class="section active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">ערכת HR מקצועית</div>
+      <h1>הובלת אנשים וארגונים<br>בעידן <em>ה-AI</em></h1>
+      <p class="hero-sub">מדריך עבודה מקצועי למנהלי HR, L&D והנהלות בכירות — להערכת מוכנות הארגון לעידן השינוי המתמשך</p>
+      <div class="hero-author"><strong>ארז אלמוגי</strong> | CEO, Blanchard Israel</div>
+    </div>
+  </div>
+
+  <div class="section-inner" style="padding-top:2rem;">
+    <div class="info-box">
+      <strong>📋 למה הערכה זו קיימת?</strong><br>
+      האיום הגדול של השנים הקרובות אינו ה-AI. הוא קצב השינוי שה-AI מייצר. ערכה זו עוסקת באנשים — לא בטכנולוגיה — ומסייעת לבחון את מוכנות הארגון שלכם לעידן של שינוי מתמשך.
+    </div>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h3>5 תובנות שכל הנהלה צריכה להכיר</h3>
+      <p>כיצד AI משנה את מערכת ההפעלה של הארגון — ממיתרון ידע ליתרון למידה, מתפקידים יציבים לדינמיים.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h3>שאלון מוכנות ניהולית</h3>
+      <p>10 פריטים שמאפשרים לדרג את יכולות הובלת השינוי של המנהלים בארגון ולקבל דוח מיידי עם המלצות.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h3>מפת סיכוני השינוי</h3>
+      <p>זיהוי מוקדם של אוכלוסיות בסיכון — לפני שהחיכוך הופך לחסם לאימוץ השינוי.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h3>שאלון מוכנות ארגונית + Change Scorecard</h3>
+      <p>הערכה מלאה של 4 מנופים: מנהיגות, תרבות, למידה ואמון — עם ניתוח פערים ושאלות לדיון הנהלה.</p>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showSection('insights', document.querySelectorAll('.tab-btn')[1])">
+        התחילו עם 5 התובנות →
+      </button>
+      <button class="btn btn-outline" onclick="showSection('quiz-mgmt', document.querySelectorAll('.tab-btn')[2])">
+        קפצו לשאלון המנהלים
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ INSIGHTS ════════════════════════════ -->
+<section id="insights" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">חלק א'</div>
+      <h2>5 תובנות שכל הנהלה צריכה להבין</h2>
+      <p>כיצד AI משנה את מערכת ההפעלה של הארגון</p>
+    </div>
+
+    <div class="card">
+      <div class="card-number">1</div>
+      <h3>ממיתרון ידע — ליתרון למידה</h3>
+      <p>בעולם שבו מידע זמין בלחיצת כפתור וכלי AI מסוגלים לנתח ולהציע פתרונות בתוך שניות, הידע לבדו כבר אינו מספיק.</p>
+      <div class="insight-highlight">המיומנות החשובה ביותר של השנים הקרובות היא <strong>היכולת ללמוד</strong>.</div>
+      <div class="discussion-box">
+        <h4>שאלות לדיון</h4>
+        <ul>
+          <li>האם תרבות הלמידה שלנו תומכת בהתנסות ולמידה מתמשכת?</li>
+          <li>אילו אוכלוסיות בארגון עשויות להתקשות יותר בהסתגלות?</li>
+          <li>כיצד אנו מפתחים כיום את יכולת הלמידה של העובדים והמנהלים?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">2</div>
+      <h3>מתפקידים יציבים — לתפקידים דינמיים</h3>
+      <p>משימות נעלמות, חדשות נוצרות, חלק עובר לאוטומציה וחלק אחר הופך מורכב ואנושי יותר. השאלה כבר אינה "מה התפקיד שלי?" אלא <em>"מה הערך שאני מביא?"</em></p>
+      <div class="insight-highlight">תפקידים יהפכו גמישים ודינמיים יותר מאי פעם.</div>
+      <div class="discussion-box">
+        <h4>שאלות לדיון</h4>
+        <ul>
+          <li>אילו תפקידים בארגון צפויים להשתנות משמעותית בשנתיים הקרובות?</li>
+          <li>אילו מיומנויות חדשות יידרשו?</li>
+          <li>האם קיימת אסטרטגיית Reskilling ו-Upskilling ברורה?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">3</div>
+      <h3>ממנהלים מפקחים — למנהלים מובילי שינוי</h3>
+      <p>בעבר מנהלים נמדדו בתכנון, פיקוח ובקרה. היום נדרש מהם להוביל אנשים בתוך אי-ודאות, לבנות אמון כאשר לא כל התשובות ידועות, ולסייע לעובדים להתמודד עם שינוי מתמשך.</p>
+      <div class="discussion-box">
+        <h4>שאלות לדיון</h4>
+        <ul>
+          <li>האם המנהלים שלנו יודעים לנהל שיחות סביב שינוי?</li>
+          <li>האם הם יודעים לזהות התנגדויות וחששות?</li>
+          <li>האם הם מסוגלים לייצר מחויבות גם בתקופות של חוסר ודאות?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">4</div>
+      <h3>מטכנולוגיה — לאמון</h3>
+      <p>כאשר עובדים אינם יודעים כיצד ייראה תפקידם בעתיד, הם מחפשים אמון. הם רוצים לדעת: האם הארגון אומר את האמת? האם יש לי מקום בעולם החדש?</p>
+      <div class="insight-highlight">ככל שקצב השינוי עולה, כך האמון הופך למשאב אסטרטגי.</div>
+      <div class="discussion-box">
+        <h4>שאלות לדיון</h4>
+        <ul>
+          <li>האם העובדים סומכים על המסרים שמגיעים מההנהלה?</li>
+          <li>האם מתקיימות שיחות פתוחות על חששות ואתגרים?</li>
+          <li>כיצד אנו מודדים אמון כיום?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-number">5</div>
+      <h3>מניהול שינוי — לבניית יכולת שינוי</h3>
+      <p>השינוי הבא מתחיל לפני שהקודם הסתיים. לכן השאלה אינה כיצד לנהל שינוי אחד — אלא כיצד לבנות ארגון שיודע להשתנות שוב ושוב.</p>
+      <div class="insight-highlight">זהו ההבדל בין <strong>Change Management</strong> לבין <strong>Change Capability</strong>.</div>
+      <div class="discussion-box">
+        <h4>שאלות לדיון</h4>
+        <ul>
+          <li>עד כמה הארגון שלנו מסוגל להסתגל לשינויים תכופים?</li>
+          <li>האם אנו משקיעים בפיתוח היכולת להשתנות — או רק בפרויקטי שינוי?</li>
+          <li>מהם החסמים המרכזיים שמונעים מאיתנו לנוע מהר יותר?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showSection('quiz-mgmt', document.querySelectorAll('.tab-btn')[2])">
+        המשיכו לשאלון המנהלים →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ QUIZ - MANAGEMENT ═══════════════════ -->
+<section id="quiz-mgmt" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">כלי עבודה #2</div>
+      <h2>מדד המוכנות הניהולית</h2>
+      <p>דרגו כל היגד בין 1 ל-5 לפי מצב המנהלים בארגונכם</p>
+    </div>
+
+    <div class="info-box">
+      <strong>הוראות:</strong> דרגו כל היגד: <strong>1</strong> = כלל לא | <strong>2</strong> = במעט | <strong>3</strong> = במידה מסוימת | <strong>4</strong> = במידה רבה | <strong>5</strong> = במידה רבה מאוד
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="mgmtProgress" style="width:0%"></div></div>
+
+    <p style="text-align:center;font-size:.85rem;color:var(--slate);margin-bottom:1.5rem;" id="mgmtCount">0 מתוך 10 פריטים מולאו</p>
+
+    <div id="mgmtQuestions"></div>
+
+    <div style="margin-top:2rem;">
+      <button class="btn btn-primary" onclick="calcMgmt()" id="mgmtCalcBtn" disabled>
+        קבלו את הדירוג שלכם →
+      </button>
+    </div>
+
+    <div id="mgmtResult" style="display:none;margin-top:2rem;"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ WARNING SIGNS ════════════════════════ -->
+<section id="warning" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">חלק ג'</div>
+      <h2>היכן השינוי צפוי לפגוש התנגדות?</h2>
+      <p>5 סימני אזהרה שכדאי לזהות לפני שהם פוגעים בביצועים</p>
+    </div>
+
+    <div class="signs-grid">
+      <div class="sign-card">
+        <h4>⚠️ סימן 1 — שינוי למראית עין</h4>
+        <p>אנשים מאמצים את השפה אך לא את ההתנהגות. על פני השטח הכול נראה תקין, אך מעט מאוד השתנה בפועל.</p>
+      </div>
+      <div class="sign-card">
+        <h4>⚠️ סימן 2 — ציניות וסקפטיות</h4>
+        <p>"גם זה יעבור" — ציניות היא לרוב סימפטום של עייפות משינוי ובעיית אמון, לא בעיית טכנולוגיה.</p>
+      </div>
+      <div class="sign-card">
+        <h4>⚠️ סימן 3 — מנהלים נמנעים משיחות קשות</h4>
+        <p>מנהלים מעדיפים לדבר על משימות, לא על אנשים. סימן לכך שהם עצמם אינם בטוחים כיצד להוביל.</p>
+      </div>
+      <div class="sign-card">
+        <h4>⚠️ סימן 4 — ירידה ביוזמה</h4>
+        <p>כאשר אנשים חוששים לטעות, הם מפסיקים לנסות. פחות רעיונות, פחות חדשנות — מחיר סמוי של שינוי לא מנוהל.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>⚠️ סימן 5 — עומס שינוי</h3>
+      <p>עוד מערכת. עוד תהליך. עוד יוזמה. עובדים ומנהלים עשויים לרצות להצליח, אך פשוט לא להצליח להכיל את כל מה שמתרחש במקביל.</p>
+      <div class="discussion-box">
+        <h4>שאלות לדיון</h4>
+        <ul>
+          <li>כמה יוזמות שינוי מתקיימות במקביל?</li>
+          <li>האם קיימת תמונה ארגונית כוללת של עומס השינוי?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:2rem;">
+      <h3>✅ בדקו: אילו סימנים קיימים אצלכם?</h3>
+      <p style="font-size:.85rem;color:var(--slate);margin-bottom:1rem;">לחצו על הסימנים שאתם מזהים בארגון שלכם:</p>
+      <div class="warning-signs" id="warningSigns">
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>עובדים שומעים על השינוי אך לא באמת מבינים אותו</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>מנהלים מתקשים לענות על שאלות שאין להן תשובה ברורה</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>יש הסכמה פורמלית אך מעט שינוי התנהגותי</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>מנהלים נמנעים משיחות מורכבות</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>עלייה בציניות ובסקפטיות</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>מנהלים מרגישים "תקועים באמצע"</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>קצב השינוי גבוה מקצב הלמידה</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>עובדים אינם בטוחים מה מצופה מהם בעתיד</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>קיימים פערים משמעותיים בין מנהלים שונים</span></div>
+        <div class="warning-item" onclick="toggleWarning(this)"><div class="warning-dot">✓</div><span>הארגון משקיע בטכנולוגיה יותר מאשר במנהלים</span></div>
+      </div>
+      <div id="warningResult" style="margin-top:1rem;display:none;"></div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showSection('risk-map', document.querySelectorAll('.tab-btn')[4])">המשיכו למפת סיכונים →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ RISK MAP ════════════════════════════ -->
+<section id="risk-map" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">כלי עבודה #3</div>
+      <h2>מפת סיכוני השינוי הארגונית</h2>
+      <p>בחרו 3–5 אוכלוסיות מרכזיות בארגון ודרגו את רמת הסיכון שלהן</p>
+    </div>
+
+    <div class="info-box">
+      <strong>הוראות:</strong>
+      השפעת שינוי: עד כמה ה-AI צפוי לשנות את אופי העבודה (1=נמוך, 5=גבוה) |
+      מוכנות: עד כמה מוכנים ללמוד ולהסתגל (1=נמוך, 5=גבוה) |
+      אמון: עד כמה קיים אמון בהנהלה (1=נמוך, 5=גבוה)
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table class="risk-table" id="riskTable">
+        <thead>
+          <tr>
+            <th>אוכלוסייה</th>
+            <th>השפעת שינוי (1–5)</th>
+            <th>מוכנות (1–5)</th>
+            <th>אמון (1–5)</th>
+            <th>רמת סיכון</th>
+          </tr>
+        </thead>
+        <tbody id="riskRows"></tbody>
+      </table>
+      <button class="btn btn-outline" style="margin-top:1rem;font-size:.85rem;" onclick="addRiskRow()">+ הוסיפו אוכלוסייה</button>
+    </div>
+
+    <div class="card" style="background:var(--ink);color:var(--white);margin-top:1.5rem;">
+      <h3 style="color:#60a5fa;margin-bottom:.75rem;">תרגיל הנהלה</h3>
+      <p style="color:rgba(255,255,255,.7);font-size:.9rem;">בחרו את האוכלוסייה הנמצאת ברמת הסיכון הגבוהה ביותר וענו על שלוש השאלות:</p>
+      <div style="margin-top:1.25rem;display:flex;flex-direction:column;gap:.85rem;">
+        <div>
+          <label style="font-size:.8rem;color:rgba(255,255,255,.5);display:block;margin-bottom:.4rem;">מה הם עלולים להפסיד כתוצאה מהשינוי?</label>
+          <textarea class="risk-input" rows="2" placeholder="כתבו כאן..." style="color:var(--ink);"></textarea>
+        </div>
+        <div>
+          <label style="font-size:.8rem;color:rgba(255,255,255,.5);display:block;margin-bottom:.4rem;">מה הם עשויים להרוויח?</label>
+          <textarea class="risk-input" rows="2" placeholder="כתבו כאן..." style="color:var(--ink);"></textarea>
+        </div>
+        <div>
+          <label style="font-size:.8rem;color:rgba(255,255,255,.5);display:block;margin-bottom:.4rem;">מה הם צריכים לשמוע מהמנהלים שלהם כבר עכשיו?</label>
+          <textarea class="risk-input" rows="2" placeholder="כתבו כאן..." style="color:var(--ink);"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showSection('quiz-org', document.querySelectorAll('.tab-btn')[5])">המשיכו לשאלון הארגוני →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ QUIZ - ORG ══════════════════════════ -->
+<section id="quiz-org" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">כלי עבודה #4</div>
+      <h2>מדד המוכנות הארגונית לשינוי</h2>
+      <p>דרגו כל סעיף בין 1 ל-5 — ארבעה מנופים, 12 פריטים</p>
+    </div>
+
+    <div class="info-box">
+      <strong>הוראות:</strong> דרגו: <strong>1</strong> = כלל לא | <strong>2</strong> = במעט | <strong>3</strong> = במידה מסוימת | <strong>4</strong> = במידה רבה | <strong>5</strong> = במידה רבה מאוד
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="orgProgress" style="width:0%"></div></div>
+    <p style="text-align:center;font-size:.85rem;color:var(--slate);margin-bottom:1.5rem;" id="orgCount">0 מתוך 12 פריטים מולאו</p>
+
+    <div id="orgQuestions"></div>
+
+    <div style="margin-top:2rem;">
+      <button class="btn btn-primary" onclick="calcOrg()" id="orgCalcBtn" disabled>קבלו את הדירוג הארגוני →</button>
+    </div>
+
+    <div id="orgResult" style="display:none;margin-top:2rem;"></div>
+
+    <div class="btn-group" style="margin-top:1.5rem;">
+      <button class="btn btn-outline" onclick="showSection('scorecard', document.querySelectorAll('.tab-btn')[6])">המשיכו ל-Change Scorecard →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SCORECARD ═══════════════════════════ -->
+<section id="scorecard" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">כלי עבודה #5</div>
+      <h2>Change Capability Scorecard</h2>
+      <p>עד כמה הארגון שלכם מוכן לעידן של שינוי מתמשך? — 10 פריטים, 50 נקודות</p>
+    </div>
+
+    <div class="info-box">
+      <strong>הוראות:</strong> דרגו: <strong>1</strong> = כלל לא | <strong>2</strong> = במעט | <strong>3</strong> = במידה מסוימת | <strong>4</strong> = במידה רבה | <strong>5</strong> = במידה רבה מאוד
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="scProgress" style="width:0%"></div></div>
+    <p style="text-align:center;font-size:.85rem;color:var(--slate);margin-bottom:1.5rem;" id="scCount">0 מתוך 10 פריטים מולאו</p>
+
+    <div id="scQuestions"></div>
+
+    <div style="margin-top:2rem;">
+      <button class="btn btn-primary" onclick="calcSC()" id="scCalcBtn" disabled>קבלו את ה-Scorecard שלכם →</button>
+    </div>
+
+    <div id="scResult" style="display:none;margin-top:2rem;"></div>
+
+    <div class="btn-group" style="margin-top:1.5rem;">
+      <button class="btn btn-outline" onclick="showSection('summary', document.querySelectorAll('.tab-btn')[7])">עברו לסיכום →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SUMMARY ══════════════════════════════ -->
+<section id="summary" class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="eyebrow">סיכום</div>
+      <h2>האתגר הגדול אינו ה-AI</h2>
+      <p>הוא היכולת של אנשים וארגונים להשתנות בקצב שהוא מייצר</p>
+    </div>
+
+    <div class="card">
+      <h3>ארבע השאלות שסקרנו</h3>
+      <div style="display:flex;flex-direction:column;gap:.75rem;margin-top:1rem;">
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:800;flex-shrink:0;">1</div>
+          <p style="margin:0;padding-top:3px;">מה באמת משתנה בעולם העבודה בעקבות ה-AI?</p>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:800;flex-shrink:0;">2</div>
+          <p style="margin:0;padding-top:3px;">עד כמה המנהלים שלנו מוכנים להוביל אנשים בתוך המציאות החדשה?</p>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:800;flex-shrink:0;">3</div>
+          <p style="margin:0;padding-top:3px;">היכן השינוי צפוי לפגוש התנגדות, שחיקה או חוסר אמון?</p>
+        </div>
+        <div style="display:flex;gap:.75rem;align-items:flex-start;">
+          <div style="width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:800;flex-shrink:0;">4</div>
+          <p style="margin:0;padding-top:3px;">כיצד בונים ארגון שמסוגל להשתנות שוב ושוב לאורך זמן?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="levers-grid" style="margin:1.5rem 0;">
+      <div class="lever-card">
+        <div class="lever-icon">🎯</div>
+        <h3>מנהיגות</h3>
+        <p>מנהלים שמייצרים בהירות, בונים אמון ומנהלים שיח פתוח גם באי-ודאות.</p>
+      </div>
+      <div class="lever-card">
+        <div class="lever-icon">🌱</div>
+        <h3>תרבות</h3>
+        <p>סביבה שמאפשרת לשאול, לטעות, לנסות ולשתף — תרבות שמגבירה את קצב הלמידה.</p>
+      </div>
+      <div class="lever-card">
+        <div class="lever-icon">📚</div>
+        <h3>למידה</h3>
+        <p>אסטרטגיית Upskilling ו-Reskilling שמחוברת לצרכים העסקיים ומפתחת עובדים שיודעים ללמוד.</p>
+      </div>
+      <div class="lever-card">
+        <div class="lever-icon">🤝</div>
+        <h3>אמון</h3>
+        <p>עקביות בין מסרים לפעולות, פתיחות בשיח — הנכס האסטרטגי החשוב ביותר בתקופות שינוי.</p>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--ink);color:var(--white);text-align:center;border:none;">
+      <p style="color:#60a5fa;font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem;">מחשבה אחרונה</p>
+      <p style="font-size:1.2rem;font-weight:700;line-height:1.5;margin-bottom:1rem;">העתיד לא שייך לארגונים שיודעים הכי הרבה.</p>
+      <p style="color:rgba(255,255,255,.6);font-size:.95rem;">הוא שייך לארגונים שמסוגלים ללמוד, להסתגל ולהשתנות מהר יותר מכולם.</p>
+      <p style="color:rgba(255,255,255,.4);font-size:.8rem;margin-top:1.5rem;">ארז אלמוגי | CEO, Blanchard Israel</p>
+    </div>
+
+    <div id="summaryScores" style="margin-top:2rem;"></div>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <h3>4 שאלות לישיבת ההנהלה הבאה</h3>
+      <div class="discussion-box" style="margin-top:.75rem;">
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:.6rem;">
+          <li style="display:flex;gap:.5rem;"><span>❓</span><span>האם המנהלים שלנו יודעים להוביל אנשים בתוך שינוי מתמשך?</span></li>
+          <li style="display:flex;gap:.5rem;"><span>❓</span><span>האם העובדים שלנו מאמינים שיש להם מקום בעולם החדש שנבנה?</span></li>
+          <li style="display:flex;gap:.5rem;"><span>❓</span><span>האם תרבות הארגון מעודדת למידה, התנסות והסתגלות?</span></li>
+          <li style="display:flex;gap:.5rem;"><span>❓</span><span>האם אנחנו בונים יכולת ארגונית להשתנות — או רק מנהלים את פרויקט השינוי הבא?</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showSection('quiz-mgmt', document.querySelectorAll('.tab-btn')[2])">חזרו לשאלון המנהלים</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ הדפסה / שמירה</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>ערכת HR להובלת שינוי בעידן ה-AI | <strong>Blanchard Israel</strong></p>
+  <p style="margin-top:.4rem;">ארז אלמוגי, CEO | כל הזכויות שמורות</p>
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────
+
+const mgmtItems = [
+  "להסביר את ה\"למה\" מאחורי השינוי",
+  "לבנות אמון גם כאשר לא כל התשובות ידועות",
+  "לנהל שיחות קשות בתקופות של אי-ודאות",
+  "לזהות חששות והתנגדויות של עובדים",
+  "להתמודד עם שאלות שאין להן פתרון מיידי",
+  "להתאים את סגנון ההובלה לצרכים שונים של עובדים",
+  "לשמור על ביצועים תוך כדי שינוי",
+  "לעזור לעובדים לראות הזדמנות בתוך השינוי",
+  "לייצר מחויבות ולא רק ציות",
+  "לשמש מודל אישי ללמידה ולהסתגלות"
+];
+
+const orgCategories = [
+  {
+    name: "🎯 מנהיגות",
+    items: [
+      "המנהלים שלנו יודעים להוביל שינוי",
+      "המנהלים יודעים לנהל אי-ודאות",
+      "המנהלים מייצרים מחויבות ולא רק ציות"
+    ]
+  },
+  {
+    name: "🌱 תרבות",
+    items: [
+      "עובדים מרגישים בטוחים להשמיע דעה",
+      "קיימת פתיחות לטעויות וללמידה",
+      "ניתן לנהל שיח פתוח על חששות"
+    ]
+  },
+  {
+    name: "📚 למידה",
+    items: [
+      "קיימת אסטרטגיית Upskilling ו-Reskilling",
+      "עובדים לומדים באופן רציף",
+      "הלמידה מחוברת לצרכים העסקיים"
+    ]
+  },
+  {
+    name: "🤝 אמון",
+    items: [
+      "קיימת אמונה בהנהלה",
+      "המסרים והפעולות עקביים",
+      "קיימת רמת אמון גבוהה במנהלים"
+    ]
+  }
+];
+
+const scItems = [
+  "להנהלה יש חזון ברור לגבי השפעת ה-AI על הארגון",
+  "המנהלים יודעים להוביל אנשים בתקופות של שינוי",
+  "קיימת רמת אמון גבוהה בין עובדים, מנהלים והנהלה",
+  "תרבות הארגון מעודדת למידה, התנסות והסתגלות",
+  "קיימת אסטרטגיית Upskilling ו-Reskilling ברורה",
+  "עובדים מרגישים בטוחים לשאול שאלות ולהעלות חששות",
+  "אנו מזהים מוקדם התנגדויות וסיכוני שינוי",
+  "קיימת עקביות בין המסרים לבין הפעולות בפועל",
+  "הארגון מסוגל להטמיע שינויים בקצב גבוה",
+  "קיימת שפה ניהולית אחידה סביב הובלת שינוי"
+];
+
+// Store scores globally
+const scores = { mgmt: null, org: null, sc: null };
+
+// ─── RENDER QUESTIONS ────────────────────────────────────────────────────
+
+function renderQuiz(containerId, items, prefix, onChangeCallback) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  items.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="quiz-label">${idx + 1}. המנהלים שלנו יודעים: <strong>${item}</strong></div>
+      <div class="rating-legend"><span>כלל לא</span><span>במידה רבה מאוד</span></div>
+      <div class="rating-row">
+        ${[1,2,3,4,5].map(v => `<button class="rating-btn" data-q="${idx}" data-v="${v}" onclick="${prefix}Rate(this,${idx},${v})">${v}</button>`).join('')}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function renderOrgQuiz() {
+  const container = document.getElementById('orgQuestions');
+  container.innerHTML = '';
+  let qIdx = 0;
+  orgCategories.forEach(cat => {
+    const divider = document.createElement('div');
+    divider.className = 'section-divider';
+    divider.textContent = cat.name;
+    container.appendChild(divider);
+
+    cat.items.forEach(item => {
+      const localIdx = qIdx;
+      const div = document.createElement('div');
+      div.className = 'quiz-card';
+      div.innerHTML = `
+        <div class="quiz-label">${localIdx + 1}. <strong>${item}</strong></div>
+        <div class="rating-legend"><span>כלל לא</span><span>במידה רבה מאוד</span></div>
+        <div class="rating-row">
+          ${[1,2,3,4,5].map(v => `<button class="rating-btn" data-q="${localIdx}" data-v="${v}" onclick="orgRate(this,${localIdx},${v})">${v}</button>`).join('')}
+        </div>
+      `;
+      container.appendChild(div);
+      qIdx++;
+    });
+  });
+}
+
+function renderSCQuiz() {
+  const container = document.getElementById('scQuestions');
+  container.innerHTML = '';
+  scItems.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="quiz-label">${idx + 1}. <strong>${item}</strong></div>
+      <div class="rating-legend"><span>כלל לא</span><span>במידה רבה מאוד</span></div>
+      <div class="rating-row">
+        ${[1,2,3,4,5].map(v => `<button class="rating-btn" data-q="${idx}" data-v="${v}" onclick="scRate(this,${idx},${v})">${v}</button>`).join('')}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ─── RATING HANDLERS ────────────────────────────────────────────────────
+
+const mgmtAnswers = {};
+const orgAnswers = {};
+const scAnswers = {};
+
+function mgmtRate(btn, q, v) {
+  document.querySelectorAll(`#mgmtQuestions .rating-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  mgmtAnswers[q] = v;
+  updateProgress('mgmt', Object.keys(mgmtAnswers).length, 10);
+}
+
+function orgRate(btn, q, v) {
+  document.querySelectorAll(`#orgQuestions .rating-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  orgAnswers[q] = v;
+  updateProgress('org', Object.keys(orgAnswers).length, 12);
+}
+
+function scRate(btn, q, v) {
+  document.querySelectorAll(`#scQuestions .rating-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  scAnswers[q] = v;
+  updateProgress('sc', Object.keys(scAnswers).length, 10);
+}
+
+function updateProgress(type, done, total) {
+  const pct = (done / total) * 100;
+  document.getElementById(`${type}Progress`).style.width = pct + '%';
+  document.getElementById(`${type}Count`).textContent = `${done} מתוך ${total} פריטים מולאו`;
+  if (done === total) {
+    document.getElementById(`${type}CalcBtn`).disabled = false;
+  }
+}
+
+// ─── CALCULATE RESULTS ──────────────────────────────────────────────────
+
+function calcMgmt() {
+  const total = Object.values(mgmtAnswers).reduce((a,b) => a+b, 0);
+  scores.mgmt = total;
+  let msg, sub, cls;
+  if (total >= 40) {
+    msg = "המנהלים שלכם נמצאים במקום טוב להוביל שינוי";
+    sub = "האתגר המרכזי הוא המשך פיתוח והטמעה של יכולות הובלת שינוי.";
+    cls = 'green';
+  } else if (total >= 25) {
+    msg = "קיימים פערים משמעותיים ביכולת הניהולית להוביל שינוי";
+    sub = "כדאי להשקיע בפיתוח ממוקד של מנהלים — בדגש על ניהול שיחות שינוי ובניית אמון.";
+    cls = 'amber';
+  } else {
+    msg = "קיים סיכון ממשי שהמנהלים יהפכו לצוואר בקבוק";
+    sub = "נדרשת השקעה משמעותית בפיתוח יכולות ניהוליות להובלת שינוי לפני הצעד הבא.";
+    cls = 'red';
+  }
+
+  const pct = (total / 50) * 100;
+  document.getElementById('mgmtResult').style.display = 'block';
+  document.getElementById('mgmtResult').innerHTML = `
+    <div class="score-box">
+      <div class="score-number">${total}<span> / 50</span></div>
+      <div class="score-label">ציון מוכנות ניהולית</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:${pct}%"></div></div>
+      <div class="score-message">${msg}</div>
+      <div class="score-sub">${sub}</div>
+    </div>
+    <div class="result-card ${cls}">
+      <h4>${total >= 40 ? '✅ מצב טוב' : total >= 25 ? '⚠️ פערים לטיפול' : '🚨 סיכון משמעותי'}</h4>
+      <p>${sub}</p>
+    </div>
+    <div class="result-card" style="background:var(--canvas);border:1px solid var(--border);">
+      <h4 style="color:var(--ink);">שאלות לדיון הנהלה</h4>
+      <p>• אילו מנהלים בארגון מובילים שינוי בצורה יוצאת דופן? מה הם עושים אחרת?<br>
+      • אילו יכולות ניהוליות יהיו קריטיות יותר בעוד שלוש שנים?<br>
+      • האם אנו מפתחים את המנהלים שלנו להוביל שינוי — או בעיקר לנהל משימות?</p>
+    </div>
+  `;
+  document.getElementById('mgmtResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  updateSummary();
+}
+
+function calcOrg() {
+  const total = Object.values(orgAnswers).reduce((a,b) => a+b, 0);
+  scores.org = total;
+  let msg, sub, cls;
+  if (total >= 48) { msg = "הארגון נמצא במצב טוב להתמודד עם שינוי מתמשך"; sub = "קיימים יסודות חזקים. המשיכו לחזק את המנופים החלשים ביותר."; cls = 'green'; }
+  else if (total >= 36) { msg = "קיימים פערים שדורשים תשומת לב"; sub = "זהו את שני המנופים החלשים ביותר והשקיעו בהם תחילה."; cls = 'amber'; }
+  else { msg = "קיים סיכון משמעותי ליכולת ההסתגלות הארגונית"; sub = "נדרשת פעולה מיידית בתחומי המנהיגות, האמון ותרבות הלמידה."; cls = 'red'; }
+
+  // Category scores
+  const catScores = orgCategories.map((cat, ci) => {
+    const start = ci * 3;
+    const s = [0,1,2].map(i => orgAnswers[start+i] || 0).reduce((a,b)=>a+b,0);
+    return { name: cat.name, score: s, max: 15 };
+  });
+
+  const pct = (total / 60) * 100;
+  document.getElementById('orgResult').style.display = 'block';
+  document.getElementById('orgResult').innerHTML = `
+    <div class="score-box">
+      <div class="score-number">${total}<span> / 60</span></div>
+      <div class="score-label">ציון מוכנות ארגונית</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:${pct}%"></div></div>
+      <div class="score-message">${msg}</div>
+      <div class="score-sub">${sub}</div>
+    </div>
+    <div style="margin-top:1.5rem;">
+      <div class="section-divider">ציונים לפי מנוף</div>
+      ${catScores.map(c => `
+        <div class="category-score">
+          <span class="cat-name">${c.name}</span>
+          <span class="cat-val">${c.score} / ${c.max}</span>
+        </div>
+      `).join('')}
+    </div>
+    <div class="result-card ${cls}" style="margin-top:1rem;">
+      <h4>${total >= 48 ? '✅ מוכנות גבוהה' : total >= 36 ? '⚠️ פערים לטיפול' : '🚨 סיכון ארגוני'}</h4>
+      <p>${sub}</p>
+    </div>
+  `;
+  document.getElementById('orgResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  updateSummary();
+}
+
+function calcSC() {
+  const total = Object.values(scAnswers).reduce((a,b) => a+b, 0);
+  scores.sc = total;
+  let msg, sub, cls;
+  if (total >= 40) { msg = "הארגון ברמת מוכנות גבוהה — יסודות חזקים להובלת שינוי מתמשך"; sub = "המשיכו לחזק ולבנות על הבסיס הקיים."; cls = 'green'; }
+  else if (total >= 30) { msg = "קיימים יסודות טובים, אך ישנם תחומים שדורשים חיזוק"; sub = "זהו את הסעיפים עם הציון הנמוך ביותר וטפלו בהם תחילה."; cls = 'amber'; }
+  else if (total >= 20) { msg = "השינוי צפוי לפגוש חסמים משמעותיים"; sub = "מומלץ להתמקד במנהלים, אמון ותרבות למידה לפני כל יוזמת AI."; cls = 'amber'; }
+  else { msg = "הסיכון המרכזי אינו טכנולוגי — הוא ארגוני ואנושי"; sub = "נדרשת התייחסות אסטרטגית ומיידית ליכולות הארגון לפני השינוי הבא."; cls = 'red'; }
+
+  const pct = (total / 50) * 100;
+  document.getElementById('scResult').style.display = 'block';
+  document.getElementById('scResult').innerHTML = `
+    <div class="score-box">
+      <div class="score-number">${total}<span> / 50</span></div>
+      <div class="score-label">Change Capability Score</div>
+      <div class="score-bar-wrap"><div class="score-bar" style="width:${pct}%"></div></div>
+      <div class="score-message">${msg}</div>
+      <div class="score-sub">${sub}</div>
+    </div>
+    <div class="result-card ${cls}" style="margin-top:1rem;">
+      <h4>${total >= 40 ? '✅ מוכנות גבוהה' : total >= 30 ? '⚠️ בסיס טוב — נדרש חיזוק' : total >= 20 ? '⚠️ חסמים צפויים' : '🚨 סיכון אסטרטגי'}</h4>
+      <p>${sub}</p>
+    </div>
+    <div class="result-card" style="background:var(--canvas);border:1px solid var(--border);margin-top:.75rem;">
+      <h4 style="color:var(--ink);">שאלת ההנהלה האחרונה</h4>
+      <p>אם הייתם יכולים לשפר רק סעיף אחד מתוך העשרה בשנה הקרובה — איזה סעיף היה מייצר את ההשפעה העסקית הגדולה ביותר?</p>
+    </div>
+  `;
+  document.getElementById('scResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  updateSummary();
+}
+
+// ─── WARNING SIGNS ───────────────────────────────────────────────────────
+
+function toggleWarning(el) {
+  el.classList.toggle('checked');
+  const count = document.querySelectorAll('#warningSigns .warning-item.checked').length;
+  const res = document.getElementById('warningResult');
+  if (count === 0) { res.style.display = 'none'; return; }
+  res.style.display = 'block';
+  let cls, msg;
+  if (count <= 2) { cls = 'green'; msg = `זיהיתם ${count} סימנים. ניהול מקדים של הסיכונים יוכל למנוע אתגרים עתידיים.`; }
+  else if (count <= 5) { cls = 'amber'; msg = `זיהיתם ${count} סימנים. כדאי לנקוט פעולה ממוקדת לפני שהחיכוכים הופכים לחסמים.`; }
+  else { cls = 'red'; msg = `זיהיתם ${count} סימנים — רמת סיכון גבוהה. מומלץ טיפול מיידי בפיתוח מנהלים ובניית אמון.`; }
+  res.innerHTML = `<div class="result-card ${cls}"><h4>${count >= 6 ? '🚨' : count >= 3 ? '⚠️' : '✅'} ${count} סימנים זוהו</h4><p>${msg}</p></div>`;
+}
+
+// ─── RISK MAP ────────────────────────────────────────────────────────────
+
+function addRiskRow() {
+  const tbody = document.getElementById('riskRows');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="risk-input" type="text" placeholder="שם האוכלוסייה..."></td>
+    <td><select class="risk-select" onchange="updateRisk(this)"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option>${v}</option>`).join('')}</select></td>
+    <td><select class="risk-select" onchange="updateRisk(this)"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option>${v}</option>`).join('')}</select></td>
+    <td><select class="risk-select" onchange="updateRisk(this)"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option>${v}</option>`).join('')}</select></td>
+    <td class="risk-level">—</td>
+  `;
+  tbody.appendChild(tr);
+}
+
+function updateRisk(sel) {
+  const row = sel.closest('tr');
+  const selects = row.querySelectorAll('select');
+  const impact = parseInt(selects[0].value) || 0;
+  const readiness = parseInt(selects[1].value) || 0;
+  const trust = parseInt(selects[2].value) || 0;
+  const cell = row.querySelector('.risk-level');
+  if (!impact || !readiness || !trust) { cell.textContent = '—'; return; }
+  // High risk = high impact + low readiness + low trust
+  const riskScore = impact + (6 - readiness) + (6 - trust);
+  let label, color;
+  if (riskScore >= 12) { label = '🔴 גבוה'; color = 'var(--red)'; }
+  else if (riskScore >= 8) { label = '🟡 בינוני'; color = 'var(--amber)'; }
+  else { label = '🟢 נמוך'; color = 'var(--green)'; }
+  cell.innerHTML = `<strong style="color:${color}">${label}</strong>`;
+}
+
+// ─── SUMMARY SCORES ──────────────────────────────────────────────────────
+
+function updateSummary() {
+  const el = document.getElementById('summaryScores');
+  const rows = [];
+  if (scores.mgmt !== null) rows.push({ label: 'מוכנות ניהולית', score: scores.mgmt, max: 50 });
+  if (scores.org !== null) rows.push({ label: 'מוכנות ארגונית', score: scores.org, max: 60 });
+  if (scores.sc !== null) rows.push({ label: 'Change Capability', score: scores.sc, max: 50 });
+  if (!rows.length) return;
+  el.innerHTML = `
+    <div class="card">
+      <h3>סיכום הציונים שלכם</h3>
+      <div style="margin-top:1rem;">
+        ${rows.map(r => {
+          const pct = Math.round((r.score / r.max) * 100);
+          const cls = pct >= 75 ? 'var(--green)' : pct >= 55 ? 'var(--amber)' : 'var(--red)';
+          return `
+            <div style="margin-bottom:1.25rem;">
+              <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.4rem;">
+                <span>${r.label}</span>
+                <span style="color:${cls};">${r.score} / ${r.max} (${pct}%)</span>
+              </div>
+              <div style="background:var(--border);border-radius:99px;height:8px;overflow:hidden;">
+                <div style="height:100%;border-radius:99px;background:${cls};width:${pct}%;transition:width 1s;"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'summary') updateSummary();
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────
+
+renderQuiz('mgmtQuestions', mgmtItems, 'mgmt', null);
+renderOrgQuiz();
+renderSCQuiz();
+
+// Add 3 default risk rows
+for (let i = 0; i < 4; i++) addRiskRow();
+</script>
+</body>
+</html>
